@@ -2,11 +2,18 @@ import heroLiving from './images/hero_tianao_living_1791124221247.jpg';
 import factoryFacility from './images/Mbale Industrial Park.jpg';
 import brandLogo from './images/logo.jpeg';
 
-// Newly added signature residential & executive showcase photography
+// Newly added signature residential, office & spatial showcase photography
 import imgExecutiveSuite1 from './images/1.jpeg';
 import imgBoucleChairAngle from './images/2.jpeg';
 import imgBoucleChairFront from './images/3.jpeg';
 import imgBoucleSofaRoom from './images/4.jpeg';
+import imgOfficeSofaSuite from './images/The Office Sofa.jpeg';
+import imgDiningSpace from './images/Dining Space.jpeg';
+import imgBedroomSpace from './images/For Bedroom Space.jpeg';
+import imgRecliner9810Three from './images/9810.jpeg';
+import imgRecliner9810Console from './images/9810-.jpeg';
+import imgRecliner9818Sectional from './images/9818.jpeg';
+import imgSofa9804Suite from './images/9818-.jpeg';
 
 // Imported directly from src/assets/images using actual file names
 import img9806 from './images/9806__IMG_2926_1 拷贝.jpg';
@@ -59,11 +66,14 @@ export const IMAGES = {
   brandLogo,
   logo: brandLogo,
 
-  // Uploaded Collection Photography (1.jpeg - 4.jpeg)
+  // Signature Showcase Spaces & Office/Dining Suites
   executiveSuite1: imgExecutiveSuite1,
+  officeSofaSuite: imgOfficeSofaSuite,
   boucleChairAngle: imgBoucleChairAngle,
   boucleChairFront: imgBoucleChairFront,
   boucleSofaRoom: imgBoucleSofaRoom,
+  diningSpace: imgDiningSpace,
+  bedroomSpace: imgBedroomSpace,
 
   // Living Room Sofas
   taq106: imgTAQ106,
@@ -82,9 +92,13 @@ export const IMAGES = {
   taq111: imgTAQ111,
   ta9801: imgTA9801,
 
-  // Recliners
+  // Recliners & Power Motion
   taq102: imgTAQ102,
   taq810: imgTAQ810,
+  recliner9810Three: imgRecliner9810Three,
+  recliner9810Console: imgRecliner9810Console,
+  recliner9818Sectional: imgRecliner9818Sectional,
+  sofa9804Suite: imgSofa9804Suite,
 
   // Chairs & Tables
   chair9806: img9806,

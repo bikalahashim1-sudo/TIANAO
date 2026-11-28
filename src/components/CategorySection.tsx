@@ -20,7 +20,7 @@ export const CategorySection: React.FC<CategorySectionProps> = ({ onSelectCatego
       subtitle: t.categoriesSection.items.sofas.subtitle,
       count: `${countByCat('sofas')} ${t.categoriesSection.modelsUnit}`,
       desc: t.categoriesSection.items.sofas.desc,
-      highlightModel: 'TA-M04 · TA-EX01 · TA9106',
+      highlightModel: 'TA-M04 · TA-EX01 · TA-EX02',
       bgClass: 'bg-[#F2EFE9]',
     },
     {
@@ -29,7 +29,7 @@ export const CategorySection: React.FC<CategorySectionProps> = ({ onSelectCatego
       subtitle: t.categoriesSection.items.recliners.subtitle,
       count: `${countByCat('recliners')} ${t.categoriesSection.modelsUnit}`,
       desc: t.categoriesSection.items.recliners.desc,
-      highlightModel: 'TA9810 · TA9102',
+      highlightModel: 'TA9818 · TA9804 · TA9810',
       bgClass: 'bg-[#EAE7DF]',
     },
     {
@@ -47,7 +47,7 @@ export const CategorySection: React.FC<CategorySectionProps> = ({ onSelectCatego
       subtitle: t.categoriesSection.items['chairs-tables'].subtitle,
       count: `${countByCat('chairs-tables')} ${t.categoriesSection.modelsUnit}`,
       desc: t.categoriesSection.items['chairs-tables'].desc,
-      highlightModel: 'TA-M02 · 9808 · DINING-01',
+      highlightModel: 'TA-M02 · DINING-06 · DINING-01',
       bgClass: 'bg-[#DFDBD0]',
     },
   ];

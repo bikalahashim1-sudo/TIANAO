@@ -49,10 +49,10 @@ test('English and Arabic UI dictionaries contain zero Chinese characters', () =>
   }
 });
 
-test('Arabic product translations cover all 40 products and contain zero CJK characters', () => {
+test('Arabic product translations cover all 45 products and contain zero CJK characters', () => {
   const src = fs.readFileSync('src/data/products.ts', 'utf8');
   const ids = [...src.matchAll(/\n\s+id:\s*'([^']+)'/g)].map((m) => m[1]);
-  assert.equal(ids.length, 40);
+  assert.equal(ids.length, 45);
 
   for (const id of ids) {
     assert.ok(PRODUCT_AR_TRANSLATIONS[id], `Missing Arabic translation for product id: ${id}`);
@@ -137,7 +137,7 @@ test('furniture model labels contain zero # symbols across products, Hero, and t
 
   const heroContent = fs.readFileSync('src/components/Hero.tsx', 'utf8');
   const badgeMatches = [...heroContent.matchAll(/badgeModel:\s*'([^']+)'/g)].map((m) => m[1]);
-  assert.ok(badgeMatches.length >= 4);
+  assert.ok(badgeMatches.length >= 5);
   for (const badge of badgeMatches) {
     assert.equal(badge.includes('#'), false, `Unexpected # in Hero badgeModel: ${badge}`);
   }
