@@ -150,7 +150,11 @@ export interface AppTranslations {
     companySub: string;
     addressLabel: string;
     addressValue: string;
+    tanzaniaAddressLabel: string;
+    tanzaniaAddressValue: string;
     phonesLabel: string;
+    ugandaTag: string;
+    tanzaniaTag: string;
     websiteLabel: string;
     scaleLabel: string;
     scaleValue: string;
@@ -199,9 +203,11 @@ export interface AppTranslations {
     subtitle: string;
     searchPlaceholder: string;
     sortBy: string;
+    sortLatest: string;
     sortModel: string;
     sortPage: string;
     sortName: string;
+    newBadge: string;
     categoryLabel: string;
     allProducts: string;
     catSofas: string;
@@ -313,7 +319,7 @@ export const TRANSLATIONS: Record<Language, AppTranslations> = {
     languageSelectorLabel: 'Language',
     brandTitle: 'TIANAO',
     brandSubtitle: '5GOOD · FURNITURE SHOWROOM',
-    topBarLocation: 'Sino-Uganda Mbale Industrial Park, Uganda',
+    topBarLocation: 'Mbezi Beach Kawe (Behind Orca Deco), Tanzania',
     officialCatalogueBtn: 'Official 36-Page Catalogue',
     nav: {
       home: 'Home',
@@ -512,7 +518,11 @@ export const TRANSLATIONS: Record<Language, AppTranslations> = {
       companySub: '5GOOD TIANAO FURNITURE · OFFICIAL SHOWROOM',
       addressLabel: 'Headquarters & Factory Address:',
       addressValue: 'Sino-Uganda Mbale Industrial Park, Mbale, Uganda',
+      tanzaniaAddressLabel: 'Tanzania Showroom Location:',
+      tanzaniaAddressValue: 'Mbezi Beach Kawe (Behind Orca Deco), Tanzania',
       phonesLabel: 'Mobile Phone Lines:',
+      ugandaTag: 'Uganda',
+      tanzaniaTag: 'Tanzania',
       websiteLabel: 'Official Website:',
       scaleLabel: 'Showroom & Factory Scale:',
       scaleValue: '20,000 m² Manufacturing Facility · 1,000 m² Display Showroom',
@@ -570,9 +580,11 @@ export const TRANSLATIONS: Record<Language, AppTranslations> = {
         'Explore technical specifications, architectural dimensions, materials, and modular designs across the Modern Luxury Series, High-End Minimalist Series, and High-End Simple Luxury Series.',
       searchPlaceholder: 'Search by model (e.g. TA-M04, TA-EX01, TA9106), name, or material...',
       sortBy: 'Sort By:',
+      sortLatest: 'Latest & Curated Arrivals',
       sortModel: 'Model Number (TA-Series)',
       sortPage: 'PDF Catalogue Page Order (1–36)',
       sortName: 'Product Name (A–Z)',
+      newBadge: 'New',
       categoryLabel: 'Category:',
       allProducts: 'All Products',
       catSofas: 'Sofas',
@@ -691,7 +703,7 @@ export const TRANSLATIONS: Record<Language, AppTranslations> = {
     languageSelectorLabel: '语言',
     brandTitle: 'TIANAO 天奥家具',
     brandSubtitle: '5GOOD · 五好现代软体家居',
-    topBarLocation: '中乌姆巴莱工业园 · Sino-Uganda Mbale Industrial Park',
+    topBarLocation: '坦桑尼亚 Mbezi Beach Kawe（Orca Deco 后侧）',
     officialCatalogueBtn: '官方 36 页电子画册',
     nav: {
       home: '首页展厅',
@@ -878,7 +890,11 @@ export const TRANSLATIONS: Record<Language, AppTranslations> = {
       companySub: 'TIANAO FURNITURE · 5GOOD 官方直营展厅',
       addressLabel: '总部及工厂地址：',
       addressValue: '乌干达中乌姆巴莱工业园区 (Sino-Uganda Mbale Industrial Park)',
+      tanzaniaAddressLabel: '坦桑尼亚展厅地址：',
+      tanzaniaAddressValue: '坦桑尼亚 Mbezi Beach Kawe（Orca Deco 后侧）',
       phonesLabel: '咨询热线：',
+      ugandaTag: '乌干达',
+      tanzaniaTag: '坦桑尼亚',
       websiteLabel: '官方网站：',
       scaleLabel: '工厂与展厅规模：',
       scaleValue: '20,000 平方米生产厂房 · 1,000 平方米现代展厅',
@@ -927,9 +943,11 @@ export const TRANSLATIONS: Record<Language, AppTranslations> = {
       subtitle: '浏览现代豪华系列、高端极简系列与高端简奢系列的完整尺寸规格、材质工艺与模块化组合详情。',
       searchPlaceholder: '搜索型号（如 TA-M04、TA-EX01、TA9106）、名称或材质...',
       sortBy: '排序方式：',
+      sortLatest: '最新上架与精选推荐',
       sortModel: '按型号排序',
       sortPage: '按画册页码排序 (1–36)',
       sortName: '按产品名称排序',
+      newBadge: '新品',
       categoryLabel: '分类：',
       allProducts: '全部产品',
       catSofas: '沙发系列',
@@ -1045,7 +1063,7 @@ export const TRANSLATIONS: Record<Language, AppTranslations> = {
     languageSelectorLabel: 'اللغة',
     brandTitle: 'تيانآو للأثاث',
     brandSubtitle: '5GOOD · صالة العرض الرسمية',
-    topBarLocation: 'المنطقة الصناعية الصينية الأوغندية في مبالي، أوغندا',
+    topBarLocation: 'مبيزي بيتش كاوي (خلف أوركا ديكو)، تنزانيا',
     officialCatalogueBtn: 'الكتالوج الرسمي (36 صفحة)',
     nav: {
       home: 'الرئيسية',
@@ -1234,7 +1252,11 @@ export const TRANSLATIONS: Record<Language, AppTranslations> = {
       companySub: '5GOOD تيانآو للأثاث · صالة العرض الرسمية',
       addressLabel: 'عنوان المقر الرئيسي والمصنع:',
       addressValue: 'المنطقة الصناعية الصينية الأوغندية في مبالي، أوغندا',
+      tanzaniaAddressLabel: 'موقع صالة العرض في تنزانيا:',
+      tanzaniaAddressValue: 'مبيزي بيتش كاوي (خلف أوركا ديكو)، تنزانيا',
       phonesLabel: 'أرقام الهاتف المباشرة:',
+      ugandaTag: 'أوغندا',
+      tanzaniaTag: 'تنزانيا',
       websiteLabel: 'الموقع الإلكتروني الرسمي:',
       scaleLabel: 'مساحة المصنع وصالة العرض:',
       scaleValue: 'مصنع بمساحة 20,000 متر مربع · صالة عرض 1,000 متر مربع',
@@ -1290,9 +1312,11 @@ export const TRANSLATIONS: Record<Language, AppTranslations> = {
         'استعرض المواصفات الفنية والأبعاد المعمارية والخامات عبر سلسلة الفخامة الحديثة وسلسلة البساطة الراقية وسلسلة الفخامة البسيطة.',
       searchPlaceholder: 'ابحث برقم الموديل (مثل TA-M04 أو TA-EX01) أو الاسم أو الخامة...',
       sortBy: 'ترتيب حسب:',
+      sortLatest: 'أحدث الوصول والمختارة',
       sortModel: 'رقم الموديل',
       sortPage: 'ترتيب صفحات الكتالوج (1–36)',
       sortName: 'اسم المنتج',
+      newBadge: 'جديد',
       categoryLabel: 'الفئة:',
       allProducts: 'جميع المنتجات',
       catSofas: 'الأرائك',

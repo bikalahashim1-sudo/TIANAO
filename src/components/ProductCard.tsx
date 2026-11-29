@@ -86,6 +86,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             </span>
             <span aria-hidden="true" className="text-stone-400">·</span>
             <span className="uppercase tracking-wide font-medium">{loc.categoryLabel}</span>
+            {product.isNew && (
+              <>
+                <span aria-hidden="true" className="text-stone-400">·</span>
+                <span className="uppercase tracking-wider font-bold text-amber-700">
+                  {t.collection.newBadge}
+                </span>
+              </>
+            )}
           </div>
 
           {/* Product Name */}

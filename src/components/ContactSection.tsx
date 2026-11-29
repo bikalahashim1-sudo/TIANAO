@@ -56,21 +56,40 @@ export const ContactSection: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-3">
+                  <MapPin className="w-5 h-5 text-amber-600 flex-shrink-0 mt-1" />
+                  <div>
+                    <strong className="block text-stone-900 font-semibold">
+                      {t.contact.tanzaniaAddressLabel}
+                    </strong>
+                    <span>{t.contact.tanzaniaAddressValue}</span>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
                   <Phone className="w-5 h-5 text-amber-600 flex-shrink-0 mt-1" />
                   <div>
                     <strong className="block text-stone-900 font-semibold">
                       {t.contact.phonesLabel}
                     </strong>
-                    <div
-                      dir="ltr"
-                      className="flex flex-col sm:flex-row gap-2 sm:gap-5 text-stone-900 font-medium text-start"
-                    >
-                      <a href="tel:+256744477777" className="hover:text-[#005EA8] underline">
-                        +256 744 477 777
-                      </a>
-                      <a href="tel:+256744377777" className="hover:text-[#005EA8] underline">
-                        +256 744 377 777
-                      </a>
+                    <div className="flex flex-col gap-1.5 text-stone-900 font-medium text-start mt-1">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <a href="tel:+256744477777" dir="ltr" className="hover:text-[#005EA8] underline">
+                          +256 744 477 777
+                        </a>
+                        <span className="text-stone-600 font-normal">({t.contact.ugandaTag})</span>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <a href="tel:+256744377777" dir="ltr" className="hover:text-[#005EA8] underline">
+                          +256 744 377 777
+                        </a>
+                        <span className="text-stone-600 font-normal">({t.contact.ugandaTag})</span>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <a href="tel:+255724655205" dir="ltr" className="hover:text-[#005EA8] underline">
+                          +255 724 655 205
+                        </a>
+                        <span className="text-stone-600 font-normal">({t.contact.tanzaniaTag})</span>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -121,8 +140,8 @@ export const ContactSection: React.FC = () => {
                 <h4 className="font-editorial text-xl font-bold mt-1">{t.contact.hubTitle}</h4>
                 <p className="text-sm text-stone-300 mt-1">{t.contact.hubDesc}</p>
               </div>
-              <div className="w-12 h-12 rounded-full bg-stone-800 flex items-center justify-center flex-shrink-0 text-amber-400 text-sm font-bold">
-                UG
+              <div className="px-3 h-12 rounded-full bg-stone-800 flex items-center justify-center flex-shrink-0 text-amber-400 text-xs sm:text-sm font-bold whitespace-nowrap">
+                UG · TZ
               </div>
             </div>
           </div>

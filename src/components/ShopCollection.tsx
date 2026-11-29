@@ -23,7 +23,7 @@ export const ShopCollection: React.FC<ShopCollectionProps> = ({
   const [selectedSeries, setSelectedSeries] = useState<string>('all');
   const [selectedMaterial, setSelectedMaterial] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [sortBy, setSortBy] = useState<'model' | 'page' | 'name'>('model');
+  const [sortBy, setSortBy] = useState<'latest' | 'model' | 'page' | 'name'>('latest');
 
   useEffect(() => {
     setSelectedCategory(initialCategory);
@@ -55,6 +55,13 @@ export const ShopCollection: React.FC<ShopCollectionProps> = ({
       }
       return true;
     }).sort((a, b) => {
+      if (sortBy === 'latest') {
+        const newDiff = (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0);
+        if (newDiff !== 0) return newDiff;
+        const featuredDiff = (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
+        if (featuredDiff !== 0) return featuredDiff;
+        return 0;
+      }
       if (sortBy === 'page') return a.pageNumber - b.pageNumber;
       if (sortBy === 'name') {
         return localizeProduct(a).name.localeCompare(localizeProduct(b).name);
@@ -123,9 +130,10 @@ export const ShopCollection: React.FC<ShopCollectionProps> = ({
               </span>
               <select
                 value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as 'model' | 'page' | 'name')}
+                onChange={(e) => setSortBy(e.target.value as 'latest' | 'model' | 'page' | 'name')}
                 className="px-3.5 py-2.5 text-sm border border-stone-300 bg-white text-stone-800 focus:border-[#005EA8] focus:outline-hidden font-medium"
               >
+                <option value="latest">{t.collection.sortLatest}</option>
                 <option value="model">{t.collection.sortModel}</option>
                 <option value="page">{t.collection.sortPage}</option>
                 <option value="name">{t.collection.sortName}</option>

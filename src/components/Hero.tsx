@@ -1,12 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import {
-  ArrowRight,
-  ArrowUpRight,
-  ChevronLeft,
-  ChevronRight,
-  Pause,
-  Play,
-} from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { IMAGES } from '../assets/images';
 import { useLanguage } from '../i18n/LanguageContext';
 
@@ -67,15 +60,11 @@ const HERO_SLIDE_MEDIA: HeroSlideMedia[] = [
 export const Hero: React.FC<HeroProps> = ({
   onExplore,
   onRequestQuote,
-  onOpenCatalogue,
-  onSelectProductById,
 }) => {
   const [activeSlide, setActiveSlide] = useState(0);
-  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
   const { t, dir } = useLanguage();
 
   useEffect(() => {
-    if (!isAutoPlaying) return;
     if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return;
     }
@@ -83,9 +72,8 @@ export const Hero: React.FC<HeroProps> = ({
       setActiveSlide((prev) => (prev + 1) % HERO_SLIDE_MEDIA.length);
     }, 3500);
     return () => window.clearInterval(timer);
-  }, [isAutoPlaying, activeSlide]);
+  }, [activeSlide]);
 
-  const currentMedia = HERO_SLIDE_MEDIA[activeSlide];
   const currentCopy = t.hero.slides[activeSlide] || t.hero.slides[0];
 
   const handlePrev = () =>
@@ -131,46 +119,15 @@ export const Hero: React.FC<HeroProps> = ({
 
         {/* Foreground Overlaid Editorial Copy & Primary Action */}
         <div className="relative z-20 max-w-7xl mx-auto h-full px-5 sm:px-10 pt-6 sm:pt-8 pb-16 sm:pb-20 flex flex-col justify-between">
-          {/* Top Subtle Model Label + Clean Slide Controls (never collides with copy) */}
+          {/* Top Kicker in Yellow (replaces white model text) */}
           <div className="flex items-center justify-between gap-3">
-            <span className="text-xs sm:text-sm font-semibold tracking-widest uppercase text-stone-100/95 truncate">
-              5GOOD · {currentMedia.badgeModel} · {currentCopy.badgeLabel}
-            </span>
-            <div dir="ltr" className="flex items-center gap-1.5 shrink-0">
-              <button
-                type="button"
-                onClick={handlePrev}
-                aria-label={t.hero.prevSlideAria}
-                className="w-9 h-9 bg-black/35 hover:bg-[#005EA8] text-white border border-white/25 backdrop-blur-xs flex items-center justify-center transition-colors cursor-pointer"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={handleNext}
-                aria-label={t.hero.nextSlideAria}
-                className="w-9 h-9 bg-black/35 hover:bg-[#005EA8] text-white border border-white/25 backdrop-blur-xs flex items-center justify-center transition-colors cursor-pointer"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setIsAutoPlaying((prev) => !prev)}
-                aria-label={isAutoPlaying ? t.hero.autoOn : t.hero.autoPaused}
-                className="h-9 inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-white/95 hover:text-white bg-black/35 hover:bg-black/55 backdrop-blur-xs px-3 border border-white/25 transition-colors cursor-pointer"
-              >
-                {isAutoPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-                <span className="hidden sm:inline">{isAutoPlaying ? t.hero.autoOn : t.hero.autoPaused}</span>
-              </button>
-            </div>
+            <p className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-[#F7D117]">
+              {currentCopy.kicker}
+            </p>
           </div>
 
           {/* Main Editorial Statement + CTA Over Image */}
           <div className="max-w-3xl space-y-3.5 sm:space-y-4 my-auto py-2">
-            <p className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-[#F7D117] max-w-xl">
-              {currentCopy.kicker}
-            </p>
-
             <h1 className="font-editorial text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.06] text-balance drop-shadow-sm max-w-2xl">
               {currentCopy.title}
             </h1>
@@ -189,23 +146,10 @@ export const Hero: React.FC<HeroProps> = ({
                 <ArrowRight className="w-4 h-4 rtl:rotate-180" />
               </button>
 
-              {currentMedia.productId && onSelectProductById && (
-                <button
-                  type="button"
-                  onClick={() => onSelectProductById(currentMedia.productId!)}
-                  className="px-5 py-4 bg-black/35 hover:bg-black/55 backdrop-blur-xs text-white border border-white/40 text-sm sm:text-base font-semibold flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
-                >
-                  <span>
-                    {t.cta.inspectModel} {currentMedia.badgeModel}
-                  </span>
-                  <ArrowUpRight className="w-4 h-4 text-[#F7D117] rtl:-scale-x-100" />
-                </button>
-              )}
-
               <button
                 type="button"
                 onClick={onRequestQuote}
-                className="hidden sm:inline-flex px-5 py-4 bg-[#F7D117] hover:bg-amber-300 text-[#191919] text-sm sm:text-base font-bold uppercase tracking-wider transition-colors cursor-pointer whitespace-nowrap shrink-0 shadow-md"
+                className="px-6 py-4 bg-[#F7D117] hover:bg-amber-300 text-[#191919] text-sm sm:text-base font-bold uppercase tracking-wider transition-colors cursor-pointer whitespace-nowrap shrink-0 shadow-md"
               >
                 {t.cta.requestQuote}
               </button>
@@ -215,32 +159,54 @@ export const Hero: React.FC<HeroProps> = ({
           <div aria-hidden="true" className="h-2" />
         </div>
 
-        {/* Centered Circular Dot Pagination Indicators at Bottom Center */}
+        {/* Centered Bottom Navigation: Left Arrow + Circular Dots + Right Arrow */}
         <div
           dir="ltr"
           className="absolute bottom-5 sm:bottom-6 inset-x-0 z-30 flex items-center justify-center gap-3"
-          role="tablist"
-          aria-label="Hero showcase slides"
         >
-          {HERO_SLIDE_MEDIA.map((slide, idx) => {
-            const slideLabel = t.hero.slides[idx]?.badgeLabel || slide.badgeModel;
-            const isActive = idx === activeSlide;
-            return (
-              <button
-                key={slide.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => setActiveSlide(idx)}
-                aria-label={`${idx + 1}: ${slideLabel}`}
-                className={`w-3 h-3 rounded-full border border-white transition-all duration-300 cursor-pointer ${
-                  isActive
-                    ? 'bg-white scale-110 shadow-sm'
-                    : 'bg-transparent hover:bg-white/40'
-                }`}
-              />
-            );
-          })}
+          <button
+            type="button"
+            onClick={handlePrev}
+            aria-label={t.hero.prevSlideAria}
+            className="w-9 h-9 rounded-full bg-black/35 hover:bg-[#005EA8] text-white border border-white/35 backdrop-blur-xs flex items-center justify-center transition-colors cursor-pointer shrink-0"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+
+          <div
+            className="flex items-center gap-2.5"
+            role="tablist"
+            aria-label="Hero showcase slides"
+          >
+            {HERO_SLIDE_MEDIA.map((slide, idx) => {
+              const slideLabel = t.hero.slides[idx]?.badgeLabel || slide.badgeModel;
+              const isActive = idx === activeSlide;
+              return (
+                <button
+                  key={slide.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveSlide(idx)}
+                  aria-label={`${idx + 1}: ${slideLabel}`}
+                  className={`w-3 h-3 rounded-full border border-white transition-all duration-300 cursor-pointer ${
+                    isActive
+                      ? 'bg-white scale-110 shadow-sm'
+                      : 'bg-transparent hover:bg-white/40'
+                  }`}
+                />
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={handleNext}
+            aria-label={t.hero.nextSlideAria}
+            className="w-9 h-9 rounded-full bg-black/35 hover:bg-[#005EA8] text-white border border-white/35 backdrop-blur-xs flex items-center justify-center transition-colors cursor-pointer shrink-0"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
         </div>
       </div>
 

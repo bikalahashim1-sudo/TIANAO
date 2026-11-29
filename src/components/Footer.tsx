@@ -126,19 +126,38 @@ export const Footer: React.FC<FooterProps> = ({
             <div className="space-y-3 text-sm text-stone-300">
               <p className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-amber-500 flex-shrink-0 mt-1" />
-                <span>{t.topBarLocation}</span>
+                <span>{t.contact.addressValue}</span>
+              </p>
+              <p className="flex items-start gap-2.5">
+                <MapPin className="w-4 h-4 text-amber-500 flex-shrink-0 mt-1" />
+                <span>{t.contact.tanzaniaAddressValue}</span>
               </p>
               <p className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-amber-500 flex-shrink-0" />
-                <a href="tel:+256744477777" dir="ltr" className="hover:text-white">
-                  +256 744 477 777
-                </a>
+                <span>
+                  <a href="tel:+256744477777" dir="ltr" className="hover:text-white">
+                    +256 744 477 777
+                  </a>{' '}
+                  <span className="text-stone-400">({t.contact.ugandaTag})</span>
+                </span>
               </p>
               <p className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-amber-500 flex-shrink-0" />
-                <a href="tel:+256744377777" dir="ltr" className="hover:text-white">
-                  +256 744 377 777
-                </a>
+                <span>
+                  <a href="tel:+256744377777" dir="ltr" className="hover:text-white">
+                    +256 744 377 777
+                  </a>{' '}
+                  <span className="text-stone-400">({t.contact.ugandaTag})</span>
+                </span>
+              </p>
+              <p className="flex items-center gap-2.5">
+                <Phone className="w-4 h-4 text-amber-500 flex-shrink-0" />
+                <span>
+                  <a href="tel:+255724655205" dir="ltr" className="hover:text-white">
+                    +255 724 655 205
+                  </a>{' '}
+                  <span className="text-stone-400">({t.contact.tanzaniaTag})</span>
+                </span>
               </p>
               <p className="flex items-center gap-2.5">
                 <Globe className="w-4 h-4 text-amber-500 flex-shrink-0" />

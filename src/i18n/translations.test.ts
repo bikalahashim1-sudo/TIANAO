@@ -49,10 +49,26 @@ test('English and Arabic UI dictionaries contain zero Chinese characters', () =>
   }
 });
 
-test('Arabic product translations cover all 45 products and contain zero CJK characters', () => {
+test('Arabic product translations cover all 46 products and contain zero CJK characters', () => {
   const src = fs.readFileSync('src/data/products.ts', 'utf8');
   const ids = [...src.matchAll(/\n\s+id:\s*'([^']+)'/g)].map((m) => m[1]);
-  assert.equal(ids.length, 45);
+  assert.equal(ids.length, 46);
+
+  const recentHeroImages = [
+    'IMAGES.officeSofaSuite',
+    'IMAGES.diningSpace',
+    'IMAGES.bedroomSpace',
+    'IMAGES.recliner9810Console',
+    'IMAGES.recliner9810Three',
+    'IMAGES.recliner9818Sectional',
+    'IMAGES.sofa9804Suite',
+  ];
+  for (const imgRef of recentHeroImages) {
+    assert.ok(
+      src.includes(`heroImage: ${imgRef}`),
+      `Expected newly added asset ${imgRef} to be rendered as a primary heroImage card in Shop Collection`
+    );
+  }
 
   for (const id of ids) {
     assert.ok(PRODUCT_AR_TRANSLATIONS[id], `Missing Arabic translation for product id: ${id}`);

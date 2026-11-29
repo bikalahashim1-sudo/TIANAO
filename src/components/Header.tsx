@@ -49,12 +49,12 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
           <div className="flex items-center gap-5 text-sm text-white/95 shrink-0">
             <a
-              href="tel:+256744477777"
+              href="tel:+255724655205"
               dir="ltr"
               className="hover:text-[#F7D117] transition-colors flex items-center gap-1.5 whitespace-nowrap font-medium"
             >
               <PhoneCall className="w-4 h-4 text-[#F7D117]" />
-              <span>+256 744 477 777</span>
+              <span>+255 724 655 205</span>
             </a>
             <span className="hidden md:inline text-white/35">|</span>
             <button
@@ -192,12 +192,21 @@ export const Header: React.FC<HeaderProps> = ({
             </button>
           </div>
 
-          <div className="pt-4 text-sm text-stone-700 space-y-1 border-t border-stone-200">
+          <div className="pt-4 text-sm text-stone-700 space-y-1.5 border-t border-stone-200">
             <p className="font-semibold">{t.contact.companyTitle}</p>
-            <p>{t.topBarLocation}</p>
-            <p dir="ltr" className="text-stone-900 font-semibold text-start">
-              +256 744 477 777 · +256 744 377 777
-            </p>
+            <p>{t.contact.addressValue}</p>
+            <p>{t.contact.tanzaniaAddressValue}</p>
+            <div className="text-stone-900 font-semibold space-y-0.5 pt-1 text-start">
+              <p>
+                <span dir="ltr">+256 744 477 777</span> ({t.contact.ugandaTag})
+              </p>
+              <p>
+                <span dir="ltr">+256 744 377 777</span> ({t.contact.ugandaTag})
+              </p>
+              <p>
+                <span dir="ltr">+255 724 655 205</span> ({t.contact.tanzaniaTag})
+              </p>
+            </div>
           </div>
         </div>
       )}

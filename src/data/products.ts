@@ -26,6 +26,7 @@ export interface Product {
   features: string[];
   pageNumber: number;
   featured?: boolean;
+  isNew?: boolean;
   heroImage: string;
   detailImage?: string;
 }
@@ -146,6 +147,7 @@ export const PRODUCTS: Product[] = [
     features: ['Complete 1+1+3 office reception configuration', 'Double horizontal stitch backrest detailing', 'Elevated powder-coated black steel legs'],
     pageNumber: 12,
     featured: false,
+    isNew: true,
     heroImage: IMAGES.officeSofaSuite,
   },
   {
@@ -489,8 +491,9 @@ export const PRODUCTS: Product[] = [
     features: ['Center storage console with twin cup holders', 'Silent motor power recline', 'Padded multi-stage headrests'],
     pageNumber: 25,
     featured: true,
-    heroImage: IMAGES.taq810,
-    detailImage: IMAGES.recliner9810Console,
+    isNew: true,
+    heroImage: IMAGES.recliner9810Console,
+    detailImage: IMAGES.taq810,
   },
   {
     id: 'ta9810-three-seater-power-sofa',
@@ -515,7 +518,9 @@ export const PRODUCTS: Product[] = [
     features: ['Continuous three-seat living room layout', 'Integrated side push-button power recline', 'Tiered neck and lower back pillows'],
     pageNumber: 25,
     featured: false,
+    isNew: true,
     heroImage: IMAGES.recliner9810Three,
+    detailImage: IMAGES.taq810,
   },
   {
     id: 'ta9804-sage-tufted-power-suite',
@@ -540,6 +545,7 @@ export const PRODUCTS: Product[] = [
     features: ['Matched 3+2 modular living configuration', 'Twin button-tufted lumbar backrests', 'Side arm touch-button recline control'],
     pageNumber: 20,
     featured: false,
+    isNew: true,
     heroImage: IMAGES.sofa9804Suite,
   },
   {
@@ -565,6 +571,7 @@ export const PRODUCTS: Product[] = [
     features: ['Full L-shape family theater footprint (290 × 310 cm)', 'Center storage armrest with twin cup holders', 'End-seat pull-latch & motorized footrest elevation'],
     pageNumber: 22,
     featured: true,
+    isNew: true,
     heroImage: IMAGES.recliner9818Sectional,
   },
 
@@ -885,6 +892,7 @@ export const PRODUCTS: Product[] = [
     features: ['260 cm villa-scale entertaining capacity', 'Dual fluted walnut architectural columns', 'Contrast emerald host armchair included'],
     pageNumber: 28,
     featured: false,
+    isNew: true,
     heroImage: IMAGES.diningSpace,
   },
 
@@ -987,7 +995,35 @@ export const PRODUCTS: Product[] = [
     pageNumber: 28,
     featured: true,
     heroImage: IMAGES.ta2576,
-    detailImage: IMAGES.bedroomSpace,
+  },
+  {
+    id: 'ta2576-bedroom-space-suite',
+    model: 'TA2576-SUITE',
+    name: 'Complete Two-Tone Bedroom Space Suite (Bed, Nightstand & Armchair)',
+    nameCn: 'TA2576 全套拼色轻奢卧室空间组合',
+    category: 'beds',
+    categoryLabel: 'Master Bedroom Suite',
+    series: 'Modern Luxury Series',
+    seriesCn: '现代豪华系列',
+    tagline: 'Coordinated master bedroom ensemble with bed, open-shelf nightstand, and swivel lounge chair.',
+    taglineCn: '配套马鞍皮床架、双层悬浮床头柜与旋转休闲单椅，打造完整高端卧室空间。',
+    description: 'Full bedroom spatial suite pairing the signature TA2576 two-tone saddle leather and cream linen bed with a matching open-frame bedside nightstand and sculpted chocolate leather swivel accent chair.',
+    dimensions: {
+      length: '216 cm',
+      width: '196 cm',
+      height: '115 cm',
+      breakdown: 'Includes Bed Frame (216 × 196 × 115 cm) + Matching Nightstand + Accent Swivel Chair'
+    },
+    matchingItems: 'Complete ensemble with Two-Tone Bed, Two-Tier Nightstand & Swivel Chair',
+    frameSpec: 'Reinforced Ribbed Platform Slat Structure',
+    materials: ['Top-Grain Saddle Leather', 'Natural Cream Linen Fabric', 'Solid Beech Reinforced Ribbed Slat Base', 'Steel Frame'],
+    colors: ['Saddle Tan & Cream Linen', 'Caramel'],
+    features: ['Coordinated full bedroom spatial package', 'Architectural dimension specification (216 × 196 × 115 cm)', 'Matching two-tier metal & leather nightstand'],
+    pageNumber: 28,
+    featured: false,
+    isNew: true,
+    heroImage: IMAGES.bedroomSpace,
+    detailImage: IMAGES.ta2576,
   },
   {
     id: 'taa2186-fashionable-soft-bed',
