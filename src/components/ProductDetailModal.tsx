@@ -73,7 +73,6 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
               <ProductVisual
                 product={product}
-                showBlueprintToggle={true}
                 aspect="4:3"
                 className="w-full shadow-sm rounded-none border border-stone-200"
               />

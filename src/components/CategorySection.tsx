@@ -47,7 +47,7 @@ export const CategorySection: React.FC<CategorySectionProps> = ({ onSelectCatego
       subtitle: t.categoriesSection.items['chairs-tables'].subtitle,
       count: `${countByCat('chairs-tables')} ${t.categoriesSection.modelsUnit}`,
       desc: t.categoriesSection.items['chairs-tables'].desc,
-      highlightModel: 'TA-M02 · DINING-06 · DINING-01',
+      highlightModel: 'TA-M02 · DINING-04 · DINING-01',
       bgClass: 'bg-[#DFDBD0]',
     },
   ];

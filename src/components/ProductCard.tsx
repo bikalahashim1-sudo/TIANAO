@@ -30,7 +30,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         <ProductVisual
           product={product}
           aspect="4:3"
-          showBlueprintToggle={true}
           className="w-full"
         />
 

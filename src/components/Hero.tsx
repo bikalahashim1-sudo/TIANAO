@@ -43,10 +43,10 @@ const HERO_SLIDE_MEDIA: HeroSlideMedia[] = [
   },
   {
     id: 'slide-4-dining-space',
-    image: IMAGES.diningSpace,
-    imageAlt: 'TIANAO Travertine Stone and Fluted Walnut 9-Piece Dining Suite',
-    badgeModel: 'DINING-06',
-    productId: 'dining-06-architectural-host-suite',
+    image: IMAGES.dining04,
+    imageAlt: 'TIANAO Travertine Stone and Fluted Walnut 12-Seater Dining Suite',
+    badgeModel: 'DINING-04',
+    productId: 'dining-04-host-suite',
   },
   {
     id: 'slide-5-bedroom-suite',
@@ -108,13 +108,13 @@ export const Hero: React.FC<HeroProps> = ({
           aria-hidden="true"
           className={`pointer-events-none absolute inset-0 z-10 ${
             dir === 'rtl'
-              ? 'bg-gradient-to-l from-[#141312]/80 via-[#141312]/46 to-black/15'
-              : 'bg-gradient-to-r from-[#141312]/80 via-[#141312]/46 to-black/15'
+              ? 'bg-gradient-to-l from-black/45 via-black/20 to-transparent'
+              : 'bg-gradient-to-r from-black/45 via-black/20 to-transparent'
           }`}
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#141312]/78 via-transparent to-[#141312]/25"
+          className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-black/40 via-transparent to-black/10"
         />
 
         {/* Foreground Overlaid Editorial Copy & Primary Action */}

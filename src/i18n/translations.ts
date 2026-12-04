@@ -397,10 +397,10 @@ export const TRANSLATIONS: Record<Language, AppTranslations> = {
         {
           kicker: 'ARCHITECTURAL DINING SPACE · SINTERED STONE',
           title: 'Gatherings Made Timeless.',
-          subtitle: '260 cm sintered travertine tabletop over fluted walnut pedestals for nine guests.',
+          subtitle: '320 cm sintered travertine tabletop over fluted walnut pedestals for twelve guests.',
           description:
-            'Scratch-proof heat-resistant surfaces paired with cream leather dining chairs and an emerald host seat.',
-          badgeLabel: 'Travertine & Walnut Dining Space',
+            'Scratch-proof heat-resistant surfaces paired with cream leather dining chairs and emerald host seats.',
+          badgeLabel: 'Travertine & Walnut 12-Seater Dining Space',
         },
         {
           kicker: 'MASTER BEDROOM SUITE · REINFORCED PLATFORM',
@@ -777,9 +777,9 @@ export const TRANSLATIONS: Record<Language, AppTranslations> = {
         {
           kicker: '建筑美学餐厅空间 · 意式岩板餐桌',
           title: '围坐欢聚的理想餐厅主场。',
-          subtitle: '260 厘米洞石纹理岩板餐桌配九席皮质与翡翠绒面座椅。',
+          subtitle: '320 厘米洞石纹理岩板餐桌配十二席皮质与翡翠绒面座椅。',
           description: '竖纹胡桃木双柱支撑耐高温防刮岩板，从容款待家人与贵宾。',
-          badgeLabel: '建筑柱脚岩板与翡翠主位 9 件套',
+          badgeLabel: '建筑柱脚岩板与翡翠主位 12 座餐桌椅',
         },
         {
           kicker: '主卧奢眠空间 · 加强型排骨架大床',
