@@ -56,10 +56,10 @@ test('Arabic product translations cover all 43 products and contain zero CJK cha
 
   const recentFurnitureAssets = [
     'IMAGES.officeSofaSuite',
-    'IMAGES.diningSpace',
-    'IMAGES.bedroomSpace',
+    'IMAGES.dining04',
+    'IMAGES.ta2576',
     'IMAGES.recliner9810Console',
-    'IMAGES.recliner9810Three',
+    'IMAGES.taq810',
     'IMAGES.recliner9818Sectional',
     'IMAGES.sofa9804Suite',
   ];
@@ -68,6 +68,16 @@ test('Arabic product translations cover all 43 products and contain zero CJK cha
       src.includes(imgRef),
       `Expected newly added asset ${imgRef} to be included in products dataset`
     );
+  }
+
+  for (const forbiddenLeatherTerm of ['genuine leather', 'جلد طبيعي', 'الجلد الطبيعي', 'بالجلد الطبيعي', '真皮']) {
+    for (const file of ['src/data/products.ts', 'src/i18n/productTranslations.ts', 'src/i18n/translations.ts']) {
+      assert.equal(
+        fs.readFileSync(file, 'utf8').toLowerCase().includes(forbiddenLeatherTerm),
+        false,
+        `Unexpected "${forbiddenLeatherTerm}" in ${file}`
+      );
+    }
   }
 
   for (const id of ids) {

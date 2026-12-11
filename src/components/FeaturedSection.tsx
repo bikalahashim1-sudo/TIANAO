@@ -53,6 +53,8 @@ export const FeaturedSection: React.FC<FeaturedSectionProps> = ({
               onSelect={onSelectProduct}
               onQuickAddQuote={onQuickAddQuote}
               isInQuote={quoteItemIds.includes(product.id)}
+              showCode={false}
+              showPdf={false}
             />
           ))}
         </div>
@@ -66,9 +68,6 @@ export const FeaturedSection: React.FC<FeaturedSectionProps> = ({
             <h3 className="font-editorial text-2xl sm:text-3xl font-bold text-stone-900">
               {t.featured.bannerTitle}
             </h3>
-            <p className="text-base text-stone-700 leading-relaxed">
-              {t.featured.bannerDesc}
-            </p>
           </div>
           <button
             type="button"

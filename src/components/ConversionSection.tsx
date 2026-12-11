@@ -22,18 +22,10 @@ export const ConversionSection: React.FC<ConversionSectionProps> = ({
             <span>{t.conversion.kicker}</span>
           </div>
 
-          <div className="space-y-3">
+          <div>
             <h2 className="font-editorial text-3xl sm:text-5xl font-bold text-[#191919] leading-tight text-balance">
               {t.conversion.title}
             </h2>
-            <p className="font-editorial text-xl text-stone-800 font-medium">
-              {t.conversion.subtitle}
-            </p>
-          </div>
-
-          <div className="space-y-2 max-w-xl mx-auto text-base text-stone-700 leading-relaxed">
-            <p>{t.conversion.quote}</p>
-            <p className="text-sm text-stone-700">{t.conversion.description}</p>
           </div>
 
           <div className="pt-4 flex flex-wrap items-center justify-center gap-4">

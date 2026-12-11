@@ -20,7 +20,7 @@ export const CategorySection: React.FC<CategorySectionProps> = ({ onSelectCatego
       subtitle: t.categoriesSection.items.sofas.subtitle,
       count: `${countByCat('sofas')} ${t.categoriesSection.modelsUnit}`,
       desc: t.categoriesSection.items.sofas.desc,
-      highlightModel: 'TA-M04 · TA-EX01 · TA-EX02',
+      highlightModel: 'TA-9844 · TA-EX01 · TA-9829',
       bgClass: 'bg-[#F2EFE9]',
     },
     {
@@ -29,7 +29,7 @@ export const CategorySection: React.FC<CategorySectionProps> = ({ onSelectCatego
       subtitle: t.categoriesSection.items.recliners.subtitle,
       count: `${countByCat('recliners')} ${t.categoriesSection.modelsUnit}`,
       desc: t.categoriesSection.items.recliners.desc,
-      highlightModel: 'TA9818 · TA9804 · TA9810',
+      highlightModel: 'TA-9818 · TA-9804 · TA-9810',
       bgClass: 'bg-[#EAE7DF]',
     },
     {
@@ -38,7 +38,7 @@ export const CategorySection: React.FC<CategorySectionProps> = ({ onSelectCatego
       subtitle: t.categoriesSection.items.beds.subtitle,
       count: `${countByCat('beds')} ${t.categoriesSection.modelsUnit}`,
       desc: t.categoriesSection.items.beds.desc,
-      highlightModel: 'TAA2188 · TA2576 · BED-01',
+      highlightModel: 'TA-2188 · TA-2576 · 9006',
       bgClass: 'bg-[#E5E1D7]',
     },
     {
@@ -47,7 +47,7 @@ export const CategorySection: React.FC<CategorySectionProps> = ({ onSelectCatego
       subtitle: t.categoriesSection.items['chairs-tables'].subtitle,
       count: `${countByCat('chairs-tables')} ${t.categoriesSection.modelsUnit}`,
       desc: t.categoriesSection.items['chairs-tables'].desc,
-      highlightModel: 'TA-M02 · DINING-04 · DINING-01',
+      highlightModel: '9844 · 1038 · 1035',
       bgClass: 'bg-[#DFDBD0]',
     },
   ];
@@ -65,9 +65,6 @@ export const CategorySection: React.FC<CategorySectionProps> = ({ onSelectCatego
               {t.categoriesSection.title}
             </h2>
           </div>
-          <p className="text-base text-stone-700 max-w-md leading-relaxed">
-            {t.categoriesSection.subtitle}
-          </p>
         </div>
 
         {/* 4 Editorial Category Tiles */}
@@ -77,10 +74,10 @@ export const CategorySection: React.FC<CategorySectionProps> = ({ onSelectCatego
               type="button"
               key={cat.id}
               onClick={() => onSelectCategory(cat.id)}
-              className={`p-8 border border-stone-300/80 hover:border-[#005EA8] transition-all duration-300 flex flex-col justify-between min-h-[310px] cursor-pointer group text-start ${cat.bgClass}`}
+              className={`p-7 border border-stone-300/80 hover:border-[#005EA8] transition-all duration-300 flex flex-col justify-between min-h-[190px] cursor-pointer group text-start ${cat.bgClass}`}
             >
               <div>
-                <div className="flex items-center justify-between text-sm text-stone-700 mb-6 font-semibold">
+                <div className="flex items-center justify-between text-sm text-stone-700 mb-5 font-semibold">
                   <span>0{index + 1}</span>
                   <span className="text-stone-900 tabular-nums">{cat.count}</span>
                 </div>
@@ -88,13 +85,6 @@ export const CategorySection: React.FC<CategorySectionProps> = ({ onSelectCatego
                 <h3 className="font-editorial text-2xl font-bold text-stone-900 group-hover:text-[#005EA8] transition-colors">
                   {cat.title}
                 </h3>
-                <span className="text-sm font-medium text-stone-700 block mt-1.5">
-                  {cat.subtitle}
-                </span>
-
-                <p className="text-sm text-stone-700 mt-4 leading-relaxed">
-                  {cat.desc}
-                </p>
               </div>
 
               <div className="pt-6 mt-4 border-t border-stone-300 flex items-center justify-between text-sm w-full">

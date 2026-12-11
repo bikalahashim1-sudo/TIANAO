@@ -35,6 +35,8 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
       ? 'aspect-square'
       : '';
 
+  const useWhiteContain = product.model === '9808' || product.model === '9806' || product.model === '9809';
+
   const activeImage = images[currentIndex] || product.heroImage;
 
   const handlePrev = (e: React.MouseEvent) => {
@@ -60,9 +62,13 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
             alt={loc.name}
             referrerPolicy="no-referrer"
             onError={() => setImageError(true)}
-            className="relative z-10 w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            className={`relative z-10 w-full h-full object-center transition-transform duration-500 ease-out group-hover:scale-[1.03] ${
+              useWhiteContain ? 'object-contain bg-white' : 'object-cover'
+            }`}
           />
-          <div className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+          {!useWhiteContain && (
+            <div className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+          )}
         </div>
       ) : (
         <div

@@ -31,28 +31,28 @@ const HERO_SLIDE_MEDIA: HeroSlideMedia[] = [
     id: 'slide-2-boucle-sofa',
     image: IMAGES.boucleSofaRoom,
     imageAlt: 'TIANAO Sculpted Walnut and Ivory Boucle 3-Seater Sofa in living room',
-    badgeModel: 'TA-M04',
+    badgeModel: 'TA-9844',
     productId: 'ta-minimalist-walnut-boucle-sofa',
   },
   {
     id: 'slide-3-office-suite',
     image: IMAGES.officeSofaSuite,
     imageAlt: 'TIANAO Cognac Saddle Leather 1+1+3 Office and Executive Sofa Suite',
-    badgeModel: 'TA-EX02',
+    badgeModel: 'TA-9829',
     productId: 'ta-ex02-office-reception-suite',
   },
   {
     id: 'slide-4-dining-space',
     image: IMAGES.dining04,
     imageAlt: 'TIANAO Travertine Stone and Fluted Walnut 12-Seater Dining Suite',
-    badgeModel: 'DINING-04',
+    badgeModel: '1038',
     productId: 'dining-04-host-suite',
   },
   {
     id: 'slide-5-bedroom-suite',
     image: IMAGES.ta2576,
     imageAlt: 'TIANAO Two-Tone Saddle Leather and Linen Master Platform Bed',
-    badgeModel: 'TA2576',
+    badgeModel: 'TA-2576',
     productId: 'ta2576-luxury-upholstered-bed',
   },
 ];
@@ -119,12 +119,7 @@ export const Hero: React.FC<HeroProps> = ({
 
         {/* Foreground Overlaid Editorial Copy & Primary Action */}
         <div className="relative z-20 max-w-7xl mx-auto h-full px-5 sm:px-10 pt-6 sm:pt-8 pb-16 sm:pb-20 flex flex-col justify-between">
-          {/* Top Kicker in Yellow (replaces white model text) */}
-          <div className="flex items-center justify-between gap-3">
-            <p className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-[#F7D117]">
-              {currentCopy.kicker}
-            </p>
-          </div>
+          <div aria-hidden="true" />
 
           {/* Main Editorial Statement + CTA Over Image */}
           <div className="max-w-3xl space-y-3.5 sm:space-y-4 my-auto py-2">

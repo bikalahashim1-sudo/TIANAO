@@ -9,6 +9,8 @@ interface ProductCardProps {
   onSelect: (product: Product) => void;
   onQuickAddQuote: (product: Product) => void;
   isInQuote?: boolean;
+  showCode?: boolean;
+  showPdf?: boolean;
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({
@@ -16,6 +18,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   onSelect,
   onQuickAddQuote,
   isInQuote = false,
+  showCode = true,
+  showPdf = true,
 }) => {
   const { t, localizeProduct } = useLanguage();
   const loc = localizeProduct(product);
@@ -76,32 +80,24 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       </div>
 
       {/* Product Information Body */}
-      <div className="p-6 flex-1 flex flex-col justify-between space-y-3.5">
+      <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-2.5">
         <div>
-          {/* Clean Unboxed Metadata */}
-          <div className="flex flex-wrap items-center gap-2 text-xs text-stone-700 mb-2">
-            <span className="uppercase tracking-wider font-bold text-[#005EA8]">
-              {loc.model}
-            </span>
-            <span aria-hidden="true" className="text-stone-400">·</span>
-            <span className="uppercase tracking-wide font-medium">{loc.categoryLabel}</span>
-            {product.isNew && (
-              <>
-                <span aria-hidden="true" className="text-stone-400">·</span>
-                <span className="uppercase tracking-wider font-bold text-amber-700">
-                  {t.collection.newBadge}
-                </span>
-              </>
-            )}
-          </div>
+          {/* Product Code (shown in Shop Collection, hidden on first page when showCode=false) */}
+          {showCode && (
+            <div className="flex items-center text-xs text-stone-700 mb-1">
+              <span className="uppercase tracking-wider font-bold text-[#005EA8]">
+                {loc.model}
+              </span>
+            </div>
+          )}
 
           {/* Product Name */}
-          <h3 className="font-editorial text-xl sm:text-2xl font-bold text-[#191919] group-hover:text-[#005EA8] transition-colors leading-snug line-clamp-2">
+          <h3 className="font-editorial text-lg sm:text-xl font-bold text-[#191919] group-hover:text-[#005EA8] transition-colors leading-snug line-clamp-2">
             {loc.name}
           </h3>
 
-          {/* Dimensions & Specifications */}
-          <p className="text-sm text-stone-700 font-medium mt-1.5 tabular-nums">
+          {/* Measurements */}
+          <p className="text-sm text-stone-700 font-medium mt-1 tabular-nums">
             {product.dimensions.length}
             {product.dimensions.depth
               ? ` × ${product.dimensions.depth}`
@@ -111,20 +107,23 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             {product.dimensions.height ? ` · ${t.productModal.heightShort} ${product.dimensions.height}` : ''}
           </p>
 
-          {/* Short description / tagline */}
-          <p className="text-sm text-stone-700 line-clamp-2 mt-2.5 leading-relaxed">
-            {loc.tagline || loc.description}
-          </p>
+          {/* Description */}
+          {(loc.tagline || loc.description) && (
+            <p className="text-sm text-stone-600 mt-2 leading-relaxed line-clamp-2">
+              {loc.tagline || loc.description}
+            </p>
+          )}
         </div>
 
-        {/* Footer info: Materials & Catalogue page reference */}
-        <div className="pt-3.5 border-t border-[#F0EFEB] flex items-center justify-between text-xs text-stone-700 font-medium">
-          <span className="truncate max-w-[70%]">{loc.materials[0]}</span>
-          <span className="font-semibold text-stone-800 shrink-0">
-            {t.productModal.pdfPageShort}
-            {product.pageNumber}
-          </span>
-        </div>
+        {/* Footer info: Minimal PDF page reference */}
+        {showPdf && (
+          <div className="pt-2.5 border-t border-[#F0EFEB] flex items-center justify-end text-xs text-stone-700 font-medium">
+            <span className="font-semibold text-stone-800 shrink-0">
+              {t.productModal.pdfPageShort}
+              {product.pageNumber}
+            </span>
+          </div>
+        )}
       </div>
     </article>
   );

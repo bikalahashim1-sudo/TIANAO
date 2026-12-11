@@ -24,9 +24,6 @@ export const AboutSection: React.FC = () => {
             <h2 className="font-editorial text-3xl sm:text-5xl font-bold text-[#191919] leading-tight">
               {t.about.companyName}
             </h2>
-            <p className="text-stone-700 text-sm uppercase tracking-wider mt-1.5 font-medium">
-              {t.about.companySubline}
-            </p>
           </div>
         </div>
 
@@ -61,9 +58,6 @@ export const AboutSection: React.FC = () => {
                     <span className="text-stone-300 text-xs">{t.about.staffLabel}</span>
                   </div>
                 </div>
-                <div className="border-t border-stone-800 pt-2.5 text-sm text-stone-300">
-                  <p>{t.about.jointVenture}</p>
-                </div>
               </div>
             </div>
           </div>
@@ -78,9 +72,6 @@ export const AboutSection: React.FC = () => {
                   {t.about.profileBadge}
                 </span>
               </div>
-              <p className="text-base text-stone-800 leading-relaxed font-normal">
-                {t.about.profileBody}
-              </p>
               <div className="p-5 bg-[#005EA8]/5 border border-[#005EA8]/20 text-base text-stone-800 leading-relaxed space-y-1">
                 <span className="text-sm font-bold text-[#005EA8] block uppercase tracking-wider">
                   {t.about.seriesHeading}
@@ -100,9 +91,6 @@ export const AboutSection: React.FC = () => {
             <h3 className="font-editorial text-3xl sm:text-4xl font-bold text-stone-900">
               {t.about.pillarsTitle}
             </h3>
-            <p className="text-base text-stone-700 mt-2 font-medium">
-              {t.about.pillarsSub}
-            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
@@ -119,9 +107,6 @@ export const AboutSection: React.FC = () => {
                   <h4 className="font-editorial text-xl font-bold text-stone-900 mb-2">
                     {item.title}
                   </h4>
-                  <p className="text-sm text-stone-700 leading-relaxed">
-                    {item.desc}
-                  </p>
                 </div>
                 <div className="pt-4 border-t border-stone-200 flex items-center text-xs font-semibold text-stone-600 tracking-wider">
                   <span>{t.about.standardBadge}</span>

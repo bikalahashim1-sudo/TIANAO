@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { Menu, X, FileText, PhoneCall, ChevronRight } from 'lucide-react';
-import { IMAGES } from '../assets/images';
+import { Menu, X, FileText, PhoneCall, ChevronRight, MapPin } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 
 interface HeaderProps {
@@ -40,11 +39,8 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Top Bar Announcement / Location Bar (Desktop/Tablet) */}
       <div className="hidden sm:block bg-[#005EA8] text-white text-sm py-2 px-4 sm:px-8 border-b border-[#00457C]">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
-            <span className="font-bold text-[#F7D117] tracking-wider whitespace-nowrap">
-              {t.brandTitle}
-            </span>
-            <span className="text-white/50">·</span>
+          <div className="flex items-center gap-2 min-w-0">
+            <MapPin className="w-4 h-4 text-[#F7D117] shrink-0" aria-hidden="true" />
             <span className="text-white/95 truncate">{t.topBarLocation}</span>
           </div>
           <div className="flex items-center gap-5 text-sm text-white/95 shrink-0">
@@ -77,13 +73,11 @@ export const Header: React.FC<HeaderProps> = ({
           onClick={() => handleNavClick('home')}
           className="flex items-center gap-2 sm:gap-3 cursor-pointer group min-w-0 shrink text-start"
         >
-          <div className="h-10 sm:h-13 w-auto flex-shrink-0 flex items-center justify-center rounded-xs border border-stone-200/90 bg-white px-1.5 sm:px-2 py-1 shadow-xs transition-transform duration-200 group-hover:scale-105">
-            <img
-              src={IMAGES.brandLogo}
-              alt="TIANAO Furniture Logo"
-              className="h-full w-auto max-h-8 sm:max-h-11 object-contain"
-            />
-          </div>
+          <img
+            src="/assets/aistudio/Weixin_Image_20261211223409_1_72__1__3a7dc188.png"
+            alt="TIANAO Furniture Logo"
+            className="relative -top-[2px] sm:-top-[3px] h-11 sm:h-14 w-auto shrink-0 object-contain transition-transform duration-200 group-hover:scale-105"
+          />
 
           <div className="flex flex-col min-w-0">
             <span
@@ -94,11 +88,9 @@ export const Header: React.FC<HeaderProps> = ({
             </span>
             <span
               dir="ltr"
-              className="text-[11px] sm:text-xs tracking-[0.14em] text-stone-700 font-sans uppercase font-semibold mt-1 inline-flex items-center gap-1 whitespace-nowrap"
+              className="text-[11px] sm:text-xs tracking-[0.14em] text-stone-700 font-sans uppercase font-semibold mt-1 inline-flex items-center whitespace-nowrap"
             >
               <span>FURNITURE</span>
-              <span aria-hidden="true">·</span>
-              <span lang="zh" className="tracking-normal font-medium">天奥家具</span>
             </span>
           </div>
         </button>
