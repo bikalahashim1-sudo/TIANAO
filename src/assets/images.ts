@@ -1,6 +1,6 @@
 import heroLiving from './images/hero_tianao_living_1791124221247.jpg';
 import factoryFacility from './images/Mbale Industrial Park.jpg';
-import brandLogo from './images/logo.jpeg';
+import brandLogo from './images/Weixin Image_20261211223409_1_72 (1).png';
 
 // Newly added signature residential, office & spatial showcase photography
 import imgExecutiveSuite1 from './images/1.jpeg';

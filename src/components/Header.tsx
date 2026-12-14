@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Menu, X, FileText, PhoneCall, ChevronRight, MapPin } from 'lucide-react';
+import { IMAGES } from '../assets/images';
 import { useLanguage } from '../i18n/LanguageContext';
 
 interface HeaderProps {
@@ -74,7 +75,7 @@ export const Header: React.FC<HeaderProps> = ({
           className="flex items-center gap-2 sm:gap-3 cursor-pointer group min-w-0 shrink text-start"
         >
           <img
-            src="/assets/aistudio/Weixin_Image_20261211223409_1_72__1__3a7dc188.png"
+            src={IMAGES.brandLogo}
             alt="TIANAO Furniture Logo"
             className="relative -top-[2px] sm:-top-[3px] h-11 sm:h-14 w-auto shrink-0 object-contain transition-transform duration-200 group-hover:scale-105"
           />
