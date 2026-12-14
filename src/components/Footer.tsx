@@ -28,13 +28,11 @@ export const Footer: React.FC<FooterProps> = ({
           {/* Brand & Mission */}
           <div className="lg:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="h-12 w-auto flex-shrink-0 flex items-center justify-center rounded-xs bg-white px-2 py-1 shadow-sm border border-stone-700/60">
-                <img
-                  src={IMAGES.brandLogo}
-                  alt="TIANAO Furniture Logo"
-                  className="h-full w-auto max-h-10 object-contain"
-                />
-              </div>
+              <img
+                src={IMAGES.brandLogoLight}
+                alt="TIANAO Furniture Logo"
+                className="h-12 w-auto shrink-0 object-contain"
+              />
               <div>
                 <h3
                   dir="ltr"

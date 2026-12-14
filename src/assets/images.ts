@@ -1,6 +1,7 @@
 import heroLiving from './images/hero_tianao_living_1791124221247.jpg';
 import factoryFacility from './images/Mbale Industrial Park.jpg';
 import brandLogo from './images/Weixin Image_20261211223409_1_72 (1).png';
+import brandLogoLight from './images/logo_light_text.png';
 
 // Newly added signature residential, office & spatial showcase photography
 import imgExecutiveSuite1 from './images/1.jpeg';
@@ -64,6 +65,7 @@ export const IMAGES = {
   heroLiving,
   factoryFacility,
   brandLogo,
+  brandLogoLight,
   logo: brandLogo,
 
   // Signature Showcase Spaces & Office/Dining Suites

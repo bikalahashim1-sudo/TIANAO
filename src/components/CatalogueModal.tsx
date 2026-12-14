@@ -94,13 +94,11 @@ export const CatalogueModal: React.FC<CatalogueModalProps> = ({
                 <div className="space-y-4">
                   <div className="p-6 bg-stone-50 border border-stone-200 space-y-4">
                     <div className="flex items-center gap-4">
-                      <div className="h-14 w-auto flex-shrink-0 bg-white border border-stone-200 px-2 py-1 shadow-xs rounded-xs flex items-center justify-center">
-                        <img
-                          src={IMAGES.brandLogo}
-                          alt="TIANAO Furniture Logo"
-                          className="h-full w-auto max-h-12 object-contain"
-                        />
-                      </div>
+                      <img
+                        src={IMAGES.brandLogo}
+                        alt="TIANAO Furniture Logo"
+                        className="h-14 w-auto shrink-0 object-contain"
+                      />
                       <div>
                         <p className="font-bold text-xl text-stone-900">{t.brandTitle}</p>
                         <p className="text-sm text-stone-700 font-medium">{t.catalogueModal.companyFull}</p>

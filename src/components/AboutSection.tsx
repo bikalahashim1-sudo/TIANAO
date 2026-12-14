@@ -9,14 +9,12 @@ export const AboutSection: React.FC = () => {
     <section className="py-20 sm:py-24 bg-[#FBFBFA] border-b border-[#E8E6E1]">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         {/* Section Header with Official Brand Logo */}
-        <div className="max-w-4xl mb-14 flex items-start gap-5">
-          <div className="h-16 sm:h-20 w-auto flex-shrink-0 bg-white border border-stone-200/90 px-3 py-1.5 shadow-xs rounded-xs flex items-center justify-center">
-            <img
-              src={IMAGES.brandLogo}
-              alt="TIANAO Furniture Logo"
-              className="h-full w-auto max-h-14 sm:max-h-16 object-contain"
-            />
-          </div>
+        <div className="max-w-4xl mb-14 flex items-center gap-4 sm:gap-5">
+          <img
+            src={IMAGES.brandLogo}
+            alt="TIANAO Furniture Logo"
+            className="h-16 sm:h-20 w-auto shrink-0 object-contain"
+          />
           <div>
             <span className="text-sm uppercase tracking-widest font-semibold text-[#005EA8] block mb-1">
               {t.about.kicker}
