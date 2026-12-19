@@ -156,9 +156,6 @@ export const CatalogueModal: React.FC<CatalogueModalProps> = ({
                           <h4 className="font-semibold text-stone-900 text-base group-hover:text-[#005EA8] transition-colors">
                             {pLoc.name}
                           </h4>
-                          <p className="text-sm text-stone-700 mt-1 tabular-nums">
-                            {p.dimensions.length} {p.dimensions.depth ? `× ${p.dimensions.depth}` : ''}
-                          </p>
                           <div className="mt-3 flex items-center text-sm font-semibold text-stone-900 group-hover:text-[#005EA8]">
                             <span>{t.cta.viewFullSpecs}</span>
                             <ArrowRight className="w-4 h-4 ms-1 transition-transform group-hover:translate-x-1 rtl:rotate-180" />

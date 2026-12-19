@@ -75,6 +75,7 @@ export const Hero: React.FC<HeroProps> = ({
   }, [activeSlide]);
 
   const currentCopy = t.hero.slides[activeSlide] || t.hero.slides[0];
+  const isLastSlide = activeSlide === HERO_SLIDE_MEDIA.length - 1;
 
   const handlePrev = () =>
     setActiveSlide((prev) => (prev - 1 + HERO_SLIDE_MEDIA.length) % HERO_SLIDE_MEDIA.length);
@@ -114,44 +115,42 @@ export const Hero: React.FC<HeroProps> = ({
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-black/40 via-transparent to-black/10"
+          className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-b from-black/50 via-black/15 to-transparent"
         />
 
         {/* Foreground Overlaid Editorial Copy & Primary Action */}
-        <div className="relative z-20 max-w-7xl mx-auto h-full px-5 sm:px-10 pt-6 sm:pt-8 pb-16 sm:pb-20 flex flex-col justify-between">
-          <div aria-hidden="true" />
-
+        <div className="relative z-20 max-w-7xl mx-auto h-full px-5 sm:px-10 pt-8 sm:pt-11 pb-20 sm:pb-22 flex flex-col justify-start">
           {/* Main Editorial Statement + CTA Over Image */}
-          <div className="max-w-3xl space-y-3.5 sm:space-y-4 my-auto py-2">
-            <h1 className="font-editorial text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.06] text-balance drop-shadow-sm max-w-2xl">
+          <div className="max-w-3xl space-y-2.5 sm:space-y-3 py-1">
+            <h1 className="font-editorial text-[32px] sm:text-[43px] lg:text-[54px] font-bold tracking-tight text-white leading-[1.06] text-balance drop-shadow-sm max-w-2xl">
               {currentCopy.title}
             </h1>
 
-            <p className="text-base sm:text-xl text-stone-100 font-normal leading-relaxed max-w-xl drop-shadow-xs">
+            <p className="text-[14.5px] sm:text-[18px] text-stone-100 font-normal leading-relaxed max-w-xl drop-shadow-xs">
               {currentCopy.subtitle}
             </p>
 
-            <div className="pt-2 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={onExplore}
-                className="px-7 py-4 bg-[#005EA8] hover:bg-[#00457C] text-white text-sm sm:text-base font-bold uppercase tracking-wider flex items-center gap-2.5 transition-colors cursor-pointer shadow-md whitespace-nowrap shrink-0"
-              >
-                <span>{t.cta.exploreCollection}</span>
-                <ArrowRight className="w-4 h-4 rtl:rotate-180" />
-              </button>
-
-              <button
-                type="button"
-                onClick={onRequestQuote}
-                className="px-6 py-4 bg-[#F7D117] hover:bg-amber-300 text-[#191919] text-sm sm:text-base font-bold uppercase tracking-wider transition-colors cursor-pointer whitespace-nowrap shrink-0 shadow-md"
-              >
-                {t.cta.requestQuote}
-              </button>
+            <div className="pt-1 flex flex-wrap items-center gap-3">
+              {!isLastSlide ? (
+                <button
+                  type="button"
+                  onClick={onExplore}
+                  className="px-[22px] py-3 bg-[#005EA8] hover:bg-[#00457C] text-white text-xs sm:text-[13px] font-bold uppercase tracking-wider flex items-center gap-2 transition-colors cursor-pointer shadow-md whitespace-nowrap shrink-0"
+                >
+                  <span>{t.cta.exploreCollection}</span>
+                  <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={onRequestQuote}
+                  className="px-5 py-3 bg-[#F7D117] hover:bg-amber-300 text-[#191919] text-xs sm:text-[13px] font-bold uppercase tracking-wider transition-colors cursor-pointer whitespace-nowrap shrink-0 shadow-md"
+                >
+                  {t.cta.requestQuote}
+                </button>
+              )}
             </div>
           </div>
-
-          <div aria-hidden="true" className="h-2" />
         </div>
 
         {/* Centered Bottom Navigation: Left Arrow + Circular Dots + Right Arrow */}

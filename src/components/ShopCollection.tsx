@@ -50,8 +50,7 @@ export const ShopCollection: React.FC<ShopCollectionProps> = ({
         const matchName = item.name.toLowerCase().includes(query) || loc.name.toLowerCase().includes(query);
         const matchCn = language === 'zh' && item.nameCn?.toLowerCase().includes(query);
         const matchDesc = item.description.toLowerCase().includes(query) || loc.description.toLowerCase().includes(query);
-        const matchDims = item.dimensions.length.toLowerCase().includes(query);
-        return matchModel || matchName || matchCn || matchDesc || matchDims;
+        return matchModel || matchName || matchCn || matchDesc;
       }
       return true;
     }).sort((a, b) => {

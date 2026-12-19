@@ -169,7 +169,7 @@ export const QuoteDrawer: React.FC<QuoteDrawerProps> = ({
                               <span className="truncate text-stone-900 font-semibold">{itemLoc.name}</span>
                             </div>
                             <p className="text-xs text-stone-700 truncate mt-1">
-                              {item.notes || `${item.product.dimensions.length} · ${itemLoc.series}`}
+                              {item.notes || itemLoc.series}
                             </p>
                           </div>
 

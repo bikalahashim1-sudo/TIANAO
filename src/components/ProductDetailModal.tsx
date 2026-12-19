@@ -18,27 +18,24 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   onSelectProduct,
 }) => {
   const [quantity, setQuantity] = useState(1);
-  const [selectedColor, setSelectedColor] = useState<string>('');
   const [addedNotice, setAddedNotice] = useState(false);
   const { t, localizeProduct } = useLanguage();
 
   useEffect(() => {
     setQuantity(1);
-    setSelectedColor('');
     setAddedNotice(false);
   }, [product?.id]);
 
   if (!product) return null;
 
   const loc = localizeProduct(product);
-  const currentColor = selectedColor || product.colors[0] || 'Standard';
 
   const relatedProducts = PRODUCTS.filter(
     (p) => p.id !== product.id && p.category === product.category
   ).slice(0, 3);
 
   const handleAdd = () => {
-    onAddToQuote(product, quantity, currentColor);
+    onAddToQuote(product, quantity);
     setAddedNotice(true);
     setTimeout(() => setAddedNotice(false), 2500);
   };
@@ -78,20 +75,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               />
             </div>
 
-            <div className="mt-6 pt-6 border-t border-stone-200/80 grid grid-cols-2 sm:grid-cols-3 gap-4 text-sm">
-              <div className="bg-white/90 p-3.5 border border-stone-200/80">
-                <span className="text-stone-600 block text-xs uppercase font-semibold">
-                  {t.productModal.dimensions}
-                </span>
-                <span className="text-stone-900 font-bold tabular-nums">{product.dimensions.length}</span>
-                {product.dimensions.depth && (
-                  <span className="text-stone-700 block text-sm tabular-nums">× {product.dimensions.depth}</span>
-                )}
-                {product.dimensions.width && (
-                  <span className="text-stone-700 block text-sm tabular-nums">× {product.dimensions.width}</span>
-                )}
-              </div>
-
+            <div className="mt-6 pt-6 border-t border-stone-200/80 grid grid-cols-2 gap-4 text-sm">
               <div className="bg-white/90 p-3.5 border border-stone-200/80">
                 <span className="text-stone-600 block text-xs uppercase font-semibold">
                   {t.productModal.frameStructure}
@@ -101,7 +85,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 </span>
               </div>
 
-              <div className="bg-white/90 p-3.5 border border-stone-200/80 col-span-2 sm:col-span-1">
+              <div className="bg-white/90 p-3.5 border border-stone-200/80">
                 <span className="text-stone-600 block text-xs uppercase font-semibold">
                   {t.productModal.cataloguePageLabel}
                 </span>
@@ -140,31 +124,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 {loc.description}
               </p>
 
-              {product.colors.length > 0 && (
-                <div className="mb-5">
-                  <label className="block text-sm font-semibold text-stone-800 mb-2">
-                    {t.productModal.finishesLabel}
-                  </label>
-                  <div className="flex flex-wrap gap-2">
-                    {product.colors.map((color) => (
-                      <button
-                        key={color}
-                        type="button"
-                        onClick={() => setSelectedColor(color)}
-                        className={`text-sm px-3.5 py-1.5 border transition-all cursor-pointer font-medium ${
-                          currentColor === color
-                            ? 'bg-[#191919] text-white border-[#191919]'
-                            : 'bg-white text-stone-800 border-stone-300 hover:border-stone-500'
-                        }`}
-                      >
-                        {color}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              <div className="mb-5">
+              <div className="mb-6">
                 <span className="block text-sm font-semibold text-stone-800 mb-2">
                   {t.productModal.specsLabel}
                 </span>
@@ -182,19 +142,6 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     </li>
                   )}
                 </ul>
-              </div>
-
-              <div className="mb-6">
-                <span className="block text-sm font-semibold text-stone-800 mb-2">
-                  {t.productModal.materialsLabel}
-                </span>
-                <div className="flex flex-wrap gap-2 text-sm text-stone-800">
-                  {loc.materials.map((mat, idx) => (
-                    <span key={idx} className="bg-stone-100 px-3 py-1 border border-stone-200 font-medium">
-                      {mat}
-                    </span>
-                  ))}
-                </div>
               </div>
             </div>
 
@@ -281,9 +228,6 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                       <h4 className="text-sm font-semibold text-stone-900 truncate group-hover:text-[#005EA8] transition-colors">
                         {relLoc.name}
                       </h4>
-                      <span className="text-xs text-stone-700 block tabular-nums">
-                        {rel.dimensions.length}
-                      </span>
                     </div>
                   </button>
                 );

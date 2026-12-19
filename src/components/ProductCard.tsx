@@ -96,20 +96,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             {loc.name}
           </h3>
 
-          {/* Measurements */}
-          <p className="text-sm text-stone-700 font-medium mt-1 tabular-nums">
-            {product.dimensions.length}
-            {product.dimensions.depth
-              ? ` × ${product.dimensions.depth}`
-              : product.dimensions.width
-              ? ` × ${product.dimensions.width}`
-              : ''}
-            {product.dimensions.height ? ` · ${t.productModal.heightShort} ${product.dimensions.height}` : ''}
-          </p>
-
           {/* Description */}
           {(loc.tagline || loc.description) && (
-            <p className="text-sm text-stone-600 mt-2 leading-relaxed line-clamp-2">
+            <p className="text-sm text-stone-600 mt-1.5 leading-relaxed line-clamp-3">
               {loc.tagline || loc.description}
             </p>
           )}
