@@ -6,7 +6,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { SERIES_TRANSLATIONS } from '../i18n/productTranslations';
 
 interface ShopCollectionProps {
-  initialCategory?: 'all' | 'sofas' | 'recliners' | 'beds' | 'chairs-tables';
+  initialCategory?: 'all' | 'sofas' | 'recliners' | 'beds' | 'dining';
   onSelectProduct: (product: Product) => void;
   onQuickAddQuote: (product: Product) => void;
   quoteItemIds: string[];
@@ -19,7 +19,7 @@ export const ShopCollection: React.FC<ShopCollectionProps> = ({
   quoteItemIds,
 }) => {
   const { t, language, localizeProduct } = useLanguage();
-  const [selectedCategory, setSelectedCategory] = useState<'all' | 'sofas' | 'recliners' | 'beds' | 'chairs-tables'>(initialCategory);
+  const [selectedCategory, setSelectedCategory] = useState<'all' | 'sofas' | 'recliners' | 'beds' | 'dining'>(initialCategory);
   const [selectedSeries, setSelectedSeries] = useState<string>('all');
   const [selectedMaterial, setSelectedMaterial] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -150,7 +150,7 @@ export const ShopCollection: React.FC<ShopCollectionProps> = ({
               { id: 'sofas', label: `${t.collection.catSofas} (${PRODUCTS.filter((p) => p.category === 'sofas').length})` },
               { id: 'recliners', label: `${t.collection.catRecliners} (${PRODUCTS.filter((p) => p.category === 'recliners').length})` },
               { id: 'beds', label: `${t.collection.catBeds} (${PRODUCTS.filter((p) => p.category === 'beds').length})` },
-              { id: 'chairs-tables', label: `${t.collection.catChairs} (${PRODUCTS.filter((p) => p.category === 'chairs-tables').length})` },
+              { id: 'dining', label: `${t.collection.catDining} (${PRODUCTS.filter((p) => p.category === 'dining').length})` },
             ].map((cat) => (
               <button
                 key={cat.id}

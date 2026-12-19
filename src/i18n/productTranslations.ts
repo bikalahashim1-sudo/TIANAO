@@ -75,10 +75,10 @@ export const PRODUCT_AR_TRANSLATIONS: Record<string, ProductLocaleCopy> = {
     description: 'أريكة عصرية واسعة من وحدتين مع قاعدة محيطية منخفضة بتأثير عائم ووسائد ظهر مريحة للحياة العصرية.',
   },
   'taq103-piano-key-sofa': {
-    name: 'أريكة مفاتيح البيانو المعيارية',
+    name: 'أريكة كادينس المعيارية',
     categoryLabel: 'أريكة مقسمة',
     tagline: 'اجعل المنزل ملاذاً دافئاً، وزيّن كل زاوية بالحب.',
-    description: 'أريكة مميزة بتطريزها العمودي الإيقاعي المستوحى من مفاتيح البيانو، مزودة بوحدة تخزين جانبية مدمجة ومساند قطنية مريحة.',
+    description: 'أريكة مميزة بتطريزها العمودي الإيقاعي المتقن، مزودة بوحدة تخزين جانبية مدمجة ومساند قطنية مريحة.',
   },
   'taq078-big-black-bull-sofa': {
     name: 'أريكة سوفرين الكبرى',
@@ -340,10 +340,10 @@ const MATERIAL_AR: Record<string, string> = {
 };
 
 const SERIES_CATEGORY_ZH: Record<Product['category'], string> = {
-  sofas: '现代豪华与极简沙发',
+  sofas: '沙发与单椅系列',
   recliners: '电动功能与影院沙发',
-  beds: '皮革与舒眠软床系列',
-  'chairs-tables': '休闲单椅、餐桌椅与床头柜',
+  beds: '软体大床与床头柜系列',
+  dining: '餐桌椅系列',
 };
 
 export function getLocalizedProduct(product: Product, lang: Language): {

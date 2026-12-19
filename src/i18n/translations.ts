@@ -89,7 +89,7 @@ export interface AppTranslations {
       sofas: { title: string; subtitle: string; desc: string };
       recliners: { title: string; subtitle: string; desc: string };
       beds: { title: string; subtitle: string; desc: string };
-      'chairs-tables': { title: string; subtitle: string; desc: string };
+      dining: { title: string; subtitle: string; desc: string };
     };
   };
   about: {
@@ -213,7 +213,7 @@ export interface AppTranslations {
     catSofas: string;
     catRecliners: string;
     catBeds: string;
-    catChairs: string;
+    catDining: string;
     seriesLabel: string;
     allSeries: string;
     materialLabel: string;
@@ -428,9 +428,9 @@ export const TRANSLATIONS: Record<Language, AppTranslations> = {
       modelsUnit: 'Models',
       items: {
         sofas: {
-          title: 'Sofas',
-          subtitle: 'Sectionals, 1+1+3 Suites & Leather Lounges',
-          desc: 'Sculpted walnut & bouclé sofas, 1+1+3 executive reception suites, sugar cube sectionals, and piano-key leather lounges.',
+          title: 'Sofas & Chairs',
+          subtitle: 'Sectionals, 1+1+3 Suites & Lounge Chairs',
+          desc: 'Curated living room sofas, 1+1+3 executive reception suites, swivel chairs, and sculptural lounge armchairs.',
         },
         recliners: {
           title: 'Power Motion & Recliners',
@@ -438,14 +438,14 @@ export const TRANSLATIONS: Record<Language, AppTranslations> = {
           desc: 'Smart motorized recliners with integrated console cup holders, silent actuators, and ergonomic headrest support.',
         },
         beds: {
-          title: 'Upholstered Beds',
-          subtitle: 'Master Suites & Platform Frames',
-          desc: 'Reinforced ribbed platform slat foundations, Italian saddle leather headboards, and zero-pressure memory foam layers.',
+          title: 'Upholstered Beds & Nightstands',
+          subtitle: 'Master Suites, Platform Frames & Bedside Chests',
+          desc: 'Reinforced ribbed platform beds, tailored master headboards, and matching soft-close bedside nightstands.',
         },
-        'chairs-tables': {
-          title: 'Chairs, Dining & Nightstands',
-          subtitle: 'Swivel Armchairs, Sintered Stone & Chests',
-          desc: 'Walnut & bouclé lounge armchairs, 360° swivel chairs, sintered stone dining suites, and soft-close nightstands.',
+        dining: {
+          title: 'Dining',
+          subtitle: 'Dining Suites & Banquet Tables',
+          desc: 'Architectural dining suites, central pedestal sets, and grand 12-seater entertaining tables.',
         },
       },
     },
@@ -587,10 +587,10 @@ export const TRANSLATIONS: Record<Language, AppTranslations> = {
       newBadge: 'New',
       categoryLabel: 'Category:',
       allProducts: 'All Products',
-      catSofas: 'Sofas',
+      catSofas: 'Sofas & Chairs',
       catRecliners: 'Power Motion',
-      catBeds: 'Luxury Beds',
-      catChairs: 'Dining & Chairs',
+      catBeds: 'Beds & Nightstands',
+      catDining: 'Dining',
       seriesLabel: 'Series:',
       allSeries: 'All 3 Series',
       materialLabel: 'Material:',
@@ -804,9 +804,9 @@ export const TRANSLATIONS: Record<Language, AppTranslations> = {
       modelsUnit: '款产品',
       items: {
         sofas: {
-          title: '沙发系列',
-          subtitle: '现代豪华 · 高端极简 · 1+1+3 套装',
-          desc: '包含胡桃木羊羔绒沙发、商务会客皮革组合、方糖模块沙发与钢琴键系列。',
+          title: '沙发与单椅',
+          subtitle: '现代豪华 · 高端极简 · 休闲单椅',
+          desc: '包含三人沙发、1+1+3 商务会客套装、方糖模块沙发、韵律组合沙发以及各款旋转与休闲单椅。',
         },
         recliners: {
           title: '电动功能沙发',
@@ -814,14 +814,14 @@ export const TRANSLATIONS: Record<Language, AppTranslations> = {
           desc: '静音电动伸缩调节系统，内置储物扶手与杯托，兼具人体工学头枕支撑。',
         },
         beds: {
-          title: '软体大床',
-          subtitle: '加强型排骨架 · 意式皮革软包床',
-          desc: '配备加强型实木排骨架、马鞍皮靠包与零压记忆棉舒睡层。',
+          title: '软体大床与床头柜',
+          subtitle: '加强型排骨架 · 软包大床 · 床头柜',
+          desc: '配备加强型排骨架、零压舒适靠包大床及配套静音导轨双抽床头柜。',
         },
-        'chairs-tables': {
-          title: '单椅、餐桌与床头柜',
-          subtitle: '360° 旋转椅 · 岩板餐桌 · 轻奢床头柜',
-          desc: '精选旋转单椅、高背休闲椅、意式岩板餐桌套装与静音导轨床头柜。',
+        dining: {
+          title: '餐桌椅系列',
+          subtitle: '现代餐桌套装 · 立柱餐桌 · 12座长餐桌',
+          desc: '精选 6 座与 12 座奢华餐桌椅套装，兼顾日常家庭聚餐与高端宴会招待。',
         },
       },
     },
@@ -950,10 +950,10 @@ export const TRANSLATIONS: Record<Language, AppTranslations> = {
       newBadge: '新品',
       categoryLabel: '分类：',
       allProducts: '全部产品',
-      catSofas: '沙发系列',
+      catSofas: '沙发与单椅',
       catRecliners: '电动功能系列',
-      catBeds: '奢华软床',
-      catChairs: '单椅餐桌与床头柜',
+      catBeds: '软床与床头柜',
+      catDining: '餐桌椅',
       seriesLabel: '风格系列：',
       allSeries: '全部三大系列',
       materialLabel: '主要材质：',
@@ -1165,9 +1165,9 @@ export const TRANSLATIONS: Record<Language, AppTranslations> = {
       modelsUnit: 'موديل',
       items: {
         sofas: {
-          title: 'الأرائك',
-          subtitle: 'أطقم زاوية و1+1+3 وأرائك جلدية',
-          desc: 'أرائك خشب الجوز والبوكليه، وأطقم الاستقبال التنفيذية 1+1+3، والأرائك المعيارية الفاخرة.',
+          title: 'الأرائك والكراسي',
+          subtitle: 'أطقم زاوية و1+1+3 وكراسي صالة',
+          desc: 'أرائك معيشة عصرية، وأطقم استقبال تنفيذية 1+1+3، وكراسي دوّارة وكراسي استرخاء أنيقة.',
         },
         recliners: {
           title: 'الأرائك الكهربائية',
@@ -1175,14 +1175,14 @@ export const TRANSLATIONS: Record<Language, AppTranslations> = {
           desc: 'مقاعد كهربائية ذكية مع كونسول تخزين وحاملات أكواب ومحركات هادئة ومساند رأس مريحة.',
         },
         beds: {
-          title: 'الأسرّة المنجّدة',
-          subtitle: 'أجنحة النوم الرئيسية والهياكل المقواة',
-          desc: 'أسرّة بهياكل شرائح خشبية مقواة وجلد السرج الإيطالي وطبقات إسفنج الذاكرة عديم الضغط.',
+          title: 'الأسرّة المنجّدة وطاولات السرير',
+          subtitle: 'أجنحة النوم الرئيسية وطاولات السرير الجانبية',
+          desc: 'أسرّة بهياكل شرائح مقواة وتصاميم مريحة مع طاولات سرير جانبية بدرجين متناسقة.',
         },
-        'chairs-tables': {
-          title: 'الكراسي، الطعام والطاولات',
-          subtitle: 'كراسي دوّارة وطاولات حجر ملبد',
-          desc: 'كراسي استرخاء من خشب الجوز، كراسي دوّارة 360 درجة، وأطقم طعام من الحجر الملبد.',
+        dining: {
+          title: 'غرف الطعام',
+          subtitle: 'أطقم الطعام وطاولات الضيافة الكبرى',
+          desc: 'أطقم طعام معمارية فاخرة بقاعدة مركزية وموائد ضيافة حتى 12 مقعداً.',
         },
       },
     },
@@ -1319,10 +1319,10 @@ export const TRANSLATIONS: Record<Language, AppTranslations> = {
       newBadge: 'جديد',
       categoryLabel: 'الفئة:',
       allProducts: 'جميع المنتجات',
-      catSofas: 'الأرائك',
+      catSofas: 'الأرائك والكراسي',
       catRecliners: 'الكراسي الكهربائية',
-      catBeds: 'الأسرّة الفاخرة',
-      catChairs: 'الطاولات والكراسي',
+      catBeds: 'الأسرّة وطاولات السرير',
+      catDining: 'الطعام',
       seriesLabel: 'السلسلة:',
       allSeries: 'جميع السلاسل الثلاث',
       materialLabel: 'الخامة:',

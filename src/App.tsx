@@ -22,7 +22,7 @@ import { LanguageSwitcher } from './components/LanguageSwitcher';
 
 export default function App() {
   const [activeView, setActiveView] = useState<'home' | 'collection' | 'categories' | 'about' | 'contact'>('home');
-  const [selectedCategory, setSelectedCategory] = useState<'all' | 'sofas' | 'recliners' | 'beds' | 'chairs-tables'>('all');
+  const [selectedCategory, setSelectedCategory] = useState<'all' | 'sofas' | 'recliners' | 'beds' | 'dining'>('all');
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [quoteItems, setQuoteItems] = useState<QuoteItem[]>([]);
   const [isQuoteDrawerOpen, setIsQuoteDrawerOpen] = useState(false);
@@ -61,7 +61,7 @@ export default function App() {
     setQuoteItems([]);
   };
 
-  const handleSelectCategoryFromHome = (category: 'all' | 'sofas' | 'recliners' | 'beds' | 'chairs-tables') => {
+  const handleSelectCategoryFromHome = (category: 'all' | 'sofas' | 'recliners' | 'beds' | 'dining') => {
     setSelectedCategory(category);
     setActiveView('collection');
     window.scrollTo({ top: 0, behavior: 'smooth' });

@@ -4,13 +4,13 @@ import { PRODUCTS } from '../data/products';
 import { useLanguage } from '../i18n/LanguageContext';
 
 interface CategorySectionProps {
-  onSelectCategory: (category: 'all' | 'sofas' | 'recliners' | 'beds' | 'chairs-tables') => void;
+  onSelectCategory: (category: 'all' | 'sofas' | 'recliners' | 'beds' | 'dining') => void;
 }
 
 export const CategorySection: React.FC<CategorySectionProps> = ({ onSelectCategory }) => {
   const { t } = useLanguage();
 
-  const countByCat = (cat: 'sofas' | 'recliners' | 'beds' | 'chairs-tables') =>
+  const countByCat = (cat: 'sofas' | 'recliners' | 'beds' | 'dining') =>
     PRODUCTS.filter((p) => p.category === cat).length;
 
   const categories = [
@@ -20,7 +20,7 @@ export const CategorySection: React.FC<CategorySectionProps> = ({ onSelectCatego
       subtitle: t.categoriesSection.items.sofas.subtitle,
       count: `${countByCat('sofas')} ${t.categoriesSection.modelsUnit}`,
       desc: t.categoriesSection.items.sofas.desc,
-      highlightModel: 'TA-9844 · TA-EX01 · TA-9829',
+      highlightModel: 'TA-9844 · TA-EX01 · 9844',
       bgClass: 'bg-[#F2EFE9]',
     },
     {
@@ -38,16 +38,16 @@ export const CategorySection: React.FC<CategorySectionProps> = ({ onSelectCatego
       subtitle: t.categoriesSection.items.beds.subtitle,
       count: `${countByCat('beds')} ${t.categoriesSection.modelsUnit}`,
       desc: t.categoriesSection.items.beds.desc,
-      highlightModel: 'TA-2188 · TA-2576 · 9006',
+      highlightModel: 'TA-2188 · TA-2576 · No.3',
       bgClass: 'bg-[#E5E1D7]',
     },
     {
-      id: 'chairs-tables' as const,
-      title: t.categoriesSection.items['chairs-tables'].title,
-      subtitle: t.categoriesSection.items['chairs-tables'].subtitle,
-      count: `${countByCat('chairs-tables')} ${t.categoriesSection.modelsUnit}`,
-      desc: t.categoriesSection.items['chairs-tables'].desc,
-      highlightModel: '9844 · 1038 · 1035',
+      id: 'dining' as const,
+      title: t.categoriesSection.items.dining.title,
+      subtitle: t.categoriesSection.items.dining.subtitle,
+      count: `${countByCat('dining')} ${t.categoriesSection.modelsUnit}`,
+      desc: t.categoriesSection.items.dining.desc,
+      highlightModel: '1038 · 1035 · MEU-8',
       bgClass: 'bg-[#DFDBD0]',
     },
   ];

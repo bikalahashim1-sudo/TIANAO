@@ -35,7 +35,14 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
       ? 'aspect-square'
       : '';
 
-  const useWhiteContain = product.model === '9808' || product.model === '9806' || product.model === '9809';
+  const useWhiteContain = product.model === 'X-21' || product.model === '9808' || product.model === '9806' || product.model === '9809';
+
+  const objectPositionClass =
+    product.model === 'TA-9801'
+      ? 'object-[50%_88%]'
+      : product.model === 'TA-9111'
+      ? 'object-[0%_50%]'
+      : 'object-center';
 
   const activeImage = images[currentIndex] || product.heroImage;
 
@@ -62,7 +69,7 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
             alt={loc.name}
             referrerPolicy="no-referrer"
             onError={() => setImageError(true)}
-            className={`relative z-10 w-full h-full object-center transition-transform duration-500 ease-out group-hover:scale-[1.03] ${
+            className={`relative z-10 w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.03] ${objectPositionClass} ${
               useWhiteContain ? 'object-contain bg-white' : 'object-cover'
             }`}
           />
